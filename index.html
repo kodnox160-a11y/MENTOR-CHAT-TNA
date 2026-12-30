@@ -1,0 +1,138 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TG NOX Mentor Hub</title>
+<meta name="claude:search" content="A Bengali mentor hub demo for a trading academy, with separate pages for chat, voice and video calls, voice messages, notes, links and a home feed.">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3f6;--card:#fff;--ink:#0d1f2d;--dim:#566a78;--line:#cfdbe2;--a:#007c89;--on:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#08151f;--card:#10232f;--ink:#e6f4f7;--dim:#92aab7;--line:#234050;--a:#2fd0d6;--on:#04202a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#08151f;--card:#10232f;--ink:#e6f4f7;--dim:#92aab7;--line:#234050;--a:#2fd0d6;--on:#04202a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Hind Siliguri',sans-serif}
+header,main{max-width:720px;margin:auto;padding:14px}
+.logo{display:flex;gap:10px;align-items:center;font-size:20px;font-weight:700}
+nav{display:flex;gap:6px;overflow-x:auto;padding-top:10px}
+nav a{white-space:nowrap;padding:5px 12px;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none}
+nav a[aria-current]{background:var(--a);color:var(--on);border-color:var(--a)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;overflow-wrap:anywhere}
+input,textarea{width:100%;font:inherit;padding:9px;margin:5px 0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+button,.btn{display:inline-block;font:inherit;font-weight:600;background:var(--a);color:var(--on);border:0;border-radius:6px;padding:8px 16px;margin:4px 4px 4px 0;text-decoration:none;cursor:pointer}
+small{color:var(--dim)}audio{width:100%}
+.sk{height:64px;border-radius:10px;margin-bottom:12px;background:linear-gradient(90deg,var(--line) 25%,var(--card) 50%,var(--line) 75%) 0/200% 100%;animation:s 1s linear infinite}
+@keyframes s{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.sk{animation:none}}
+header{background:linear-gradient(120deg,#062c43,#007c89 55%,#5b3fa8);color:#fff;max-width:none;padding:14px max(14px,calc(50% - 346px))}
+nav a{color:#fff;border-color:#ffffff55;border-radius:20px}nav a[aria-current]{background:#f2b632;color:#08151f;border-color:#f2b632}
+h2{border-left:6px solid var(--a);padding-left:10px}.box{border-top:4px solid var(--a);box-shadow:0 4px 14px #0002}
+.wa{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}.wa button{white-space:nowrap;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px}.wa button.on{background:#128c6e;color:#fff}
+.bar{background:#0b6b57;color:#fff;padding:10px 14px;border-radius:10px 10px 0 0;font-weight:700}
+.msgs{height:50vh;overflow-y:auto;padding:10px;background:var(--card);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:18px 18px}
+.b{width:fit-content;max-width:82%;margin:0 0 8px auto;padding:6px 10px;border-radius:10px 0 10px 10px;background:#d6f8c6;color:#10251b;white-space:pre-wrap;overflow-wrap:anywhere}.b small{display:block;color:#4d6657;font-size:11px;text-align:right}
+.send{display:flex;gap:6px;align-items:center}.send input{border-radius:22px}.send button{background:#128c6e;color:#fff;border-radius:22px}
+.tv{height:620px;margin-bottom:12px}
+.hero{background:linear-gradient(135deg,#062c43,#007c89 60%,#5b3fa8);color:#fff;border-radius:18px;padding:22px 16px;text-align:center;margin-bottom:14px}.hero h2{border:0;padding:0;margin:4px 0}
+.cd{display:flex;gap:8px;justify-content:center}.cd div{background:#ffffff22;border-radius:10px;padding:6px 10px;min-width:62px}.cd b{display:block;font-size:24px;color:#ffd166}
+.box{border-radius:16px}button,.btn{border-radius:10px;transition:filter .15s}button:hover,.btn:hover{filter:brightness(1.15)}:focus-visible{outline:3px solid #f2b632}
+footer{text-align:center;padding:18px;color:var(--dim)}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;font-size:30px;padding:0;background:#f2b632;color:#08151f;box-shadow:0 6px 18px #0006}footer{padding-bottom:90px}
+.fab{display:grid;place-items:center;text-decoration:none}.ph{display:flex;gap:10px;align-items:center}.av{width:42px;height:42px;border-radius:50%;background:#1877f2;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tags button{background:var(--bg);color:var(--a);border:1px solid var(--line);border-radius:20px;padding:2px 12px;margin:0}.tags button.on{background:#1877f2;color:#fff}
+.pt{white-space:pre-wrap}.pi{max-width:100%;border-radius:10px;display:block}.act{display:flex;border-top:1px solid var(--line);margin-top:10px}.act button{flex:1;background:none;color:var(--dim)}.act button.on{color:#1877f2}
+.cm{background:var(--bg);border-radius:14px;padding:6px 12px;margin:6px 0;width:fit-content}
+</style></head><body>
+<header><div class="logo"><svg width="44" height="44" viewBox="0 0 48 48" role="img" aria-label="TG NOX"><rect width="48" height="48" rx="10" fill="#08151f"/><path d="M13 36V13L35 36V13" fill="none" stroke="#2fd0d6" stroke-width="4"/><g fill="#fff"><circle cx="13" cy="36" r="3.5"/><circle cx="13" cy="13" r="3.5"/><circle cx="35" cy="36" r="3.5"/></g><rect x="27" y="5" width="18" height="13" rx="3" fill="#f2b632"/><text x="36" y="15" text-anchor="middle" font-size="9" font-weight="700" fill="#08151f">TG</text></svg>TG NOX Mentor Hub</div><nav id="nav"></nav></header>
+<main id="m"></main>
+<footer>Creator By : MD HARUNUR RASHID<br>TG NOX Academy</footer>
+<script>
+const CLASS_LINK='https://meet.jit.si/TGNOXMentorRoom2027';
+let db=false,user=null,cache={},token='';
+const P={home:'হোম',news:'মার্কেট খবর',markets:'মার্কেট',flow:'স্টক ম্যাপ',risk:'রিস্ক হিসাব',calendar:'ক্যালেন্ডার',ideas:'টপ স্টোরি',chat:'চ্যাট ও গ্রুপ',voice:'ভয়েস কল',video:'ভিডিও কল',msg:'ভয়েস মেসেজ',notes:'নোট',connect:'যোগাযোগ',login:'লগইন'};
+const get=k=>{if(db&&(k=='news'||k=='groups'||k.startsWith('chat')))return cache[k]||(k=='groups'?['সব মেন্টর']:[]);try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let rec,t,g=0,img='',filter='All',picked=['All'];
+const TAGS=['All','Admin','highlight','Forex','Crypto','Stock','Binary','Signal','Class','News','Question'];
+const chips=(on,k)=>'<div class="tags">'+TAGS.map(x=>`<button data-${k}="${x}" class="${[].concat(on).includes(x)?'on':''}">#${x}</button>`).join('')+'</div>';
+function feed(){const me=get('me')[0]||'T';const a=get('news').map((x,i)=>({x,i})).filter(({x})=>filter=='All'||(x.g||[]).includes(filter));
+return `<div class="box"><div class="ph"><div class="av">${esc(me[0])}</div><a class="btn" style="flex:1" href="#post">আপনার মনে কী আছে?</a></div></div>`+chips(filter,'f')+(a.map(({x,i})=>`<div class="box"><div class="ph"><div class="av">${esc((x.n||'T')[0])}</div><div><b>${esc(x.n||'TG NOX')}</b><br><small>${x.d}</small></div></div><p class="pt">${esc(x.t||'')}</p>${x.img?`<img class="pi" src="${x.img}" alt="পোস্টের ছবি">`:''}<small>${(x.g||[]).map(y=>'#'+y).join(' ')}</small><div class="act"><button data-like="${i}" class="${x.l?'on':''}">👍 লাইক${x.k?' '+x.k:x.l?' ১':''}</button><button data-cmt="${i}">💬 কমেন্ট ${(x.c||[]).length}</button><button data-share="${i}">↗ কপি</button><button data-del="news:${i}">🗑 মুছুন</button></div>${(x.c||[]).map(c=>`<div class="cm">${esc(c)}</div>`).join('')}<div class="send"><input id="c${i}" placeholder="কমেন্ট লিখুন"><button data-cmt="${i}">দিন</button></div></div>`).join('')||'<p><small>এই ট্যাগে কোনো পোস্ট নেই।</small></p>')+'<a class="btn fab" href="#post" aria-label="পোস্ট যোগ করুন">+</a>'}
+const save=a=>{try{localStorage.setItem('news',JSON.stringify(a));return true}catch(e){return false}};
+const C={login:'#1877f2',post:'#1877f2',flow:'#0f766e',news:'#e11d48',risk:'#059669',home:'#007c89',markets:'#d98c00',calendar:'#7b4fd0',ideas:'#2563eb',chat:'#128c6e',voice:'#d6457a',video:'#c2410c',msg:'#0891b2',notes:'#65a30d',connect:'#4f46e5'};
+const groups=()=>{const a=get('groups');return a.length?a:['সব মেন্টর']},gk=()=>g?'chat'+g:'chat';
+const S=(t,a)=>({title:t,symbols:a.split(' ').map(n=>({name:n}))});
+function tv(name,cfg){const el=$('#tv');if(!el)return;const c=document.createElement('script');c.src='https://s3.tradingview.com/external-embedding/embed-widget-'+name+'.js';c.async=true;
+c.textContent=JSON.stringify({width:'100%',height:600,locale:'en',colorTheme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',...cfg});
+c.onerror=()=>el.innerHTML='<div class="box">লাইভ তথ্য এই প্রিভিউতে লোড হয় না। ওয়েবসাইটটি হোস্ট করলে দেখা যাবে।<br><a class="btn" target="_blank" rel="noopener" href="https://www.tradingview.com/">TradingView খুলুন</a></div>';el.appendChild(c)}
+let cat='all';
+const api=async u=>{if(!db||!token)throw 401;const r=await fetch('/api/news?u='+encodeURIComponent(u),{headers:{authorization:'Bearer '+token}});if(!r.ok)throw r.status;return r.json()};
+async function news(){const el=$('#nw');if(!el)return;el.innerHTML='<div class="sk"></div><div class="sk"></div>';const c=cat;
+try{let a;const day=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
+if(c=='stock')a=(await Promise.all(['NVDA','AAPL','MSFT','NFLX'].map(x=>api(`company-news?symbol=${x}&from=${day(3)}&to=${day(0)}`).then(r=>r.slice(0,8))))).flat();
+else a=(await Promise.all((c=='all'?['general','forex','crypto']:[c=='binary'?'forex':c]).map(x=>api('news?category='+x).then(r=>r.slice(0,15))))).flat();
+if(c!=cat||!el.isConnected)return;a.sort((x,y)=>y.datetime-x.datetime);
+el.innerHTML=(c=='binary'?'<p><small>Binary-র আলাদা খবরের বিভাগ নেই, তাই Forex-এর খবর দেখানো হচ্ছে।</small></p>':'')+(a.map(n=>`<div class="box"><b>${esc(n.headline||'')}</b><p>${esc(n.summary||'')}</p><small>${esc(n.source||'')} | ${new Date(n.datetime*1000).toLocaleString('bn-BD')}</small></div>`).join('')||'<div class="box">এখন কোনো খবর নেই।</div>')}
+catch(e){if(el.isConnected)el.innerHTML='<div class="box">'+(e==401?'খবর দেখতে লগইন করুন।':'খবর আনা যায়নি। সার্ভার ও FINNHUB_KEY যাচাই করুন।')+'</div>'}}
+function count(){const el=$('#cd');if(!el)return;let x=Math.floor((Date.parse('2027-01-04T19:30:00+06:00')-Date.now())/1000);if(x<=0){el.textContent='ক্লাসের সময় হয়ে গেছে।';return}
+el.innerHTML=[[86400,'দিন'],[3600,'ঘণ্টা'],[60,'মিনিট'],[1,'সেকেন্ড']].map(([n,l])=>{const v=Math.floor(x/n);x%=n;return `<div><b>${v.toLocaleString('bn-BD')}</b>${l}</div>`}).join('')}
+setInterval(count,1000);
+const W={flow:()=>tv('stock-heatmap',{dataSource:'SPX500',blockSize:'market_cap_basic',blockColor:'change',grouping:'sector',hasTopBar:true}),home:count,news,markets:()=>tv('market-quotes',{symbolsGroups:[
+{name:'Metals',symbols:S('','OANDA:XAUUSD OANDA:XAGUSD').symbols},
+{name:'Crypto',symbols:S('','BITSTAMP:BTCUSD BITSTAMP:ETHUSD COINBASE:USDTUSD KRAKEN:USDCUSD BINANCE:SOLUSDT').symbols},
+{name:'Stocks',symbols:S('','NASDAQ:NVDA NASDAQ:AAPL NASDAQ:MSFT NASDAQ:NFLX NASDAQ:AMZN NASDAQ:GOOGL NASDAQ:META NASDAQ:TSLA').symbols},
+{name:'Forex',symbols:S('','FX:EURUSD FX:GBPUSD FX:USDJPY').symbols}]}),
+calendar:()=>tv('events',{importanceFilter:'-1,0,1'}),ideas:()=>tv('timeline',{feedMode:'all_symbols',displayMode:'regular'})};
+const list=(k,empty)=>get(k).map((x,i)=>`<div class="box">${esc(x.t)}<br><small>${x.d}</small>${k=='notes'||k=='news'?`<br><button data-del="${k}:${i}">মুছুন</button>`:''}</div>`).join('')||`<p><small>${empty}</small></p>`;
+const form=(k,ph,b)=>`<div class="box"><textarea id="in" placeholder="${ph}"></textarea><button data-add="${k}">${b}</button></div>`;
+const call=(v)=>`<div class="box"><p>মেন্টরদের রুমে যোগ দিন। কলটি Jitsi Meet-এ নতুন ট্যাবে খুলবে।</p><a class="btn" target="_blank" rel="noopener" href="https://meet.jit.si/TGNOXMentorRoom2027${v?'':'#config.startWithVideoMuted=true'}">${v?'ভিডিও':'ভয়েস'} কলে যোগ দিন</a></div>`;
+const link=(n,u)=>`<a class="btn" target="_blank" rel="noopener" href="${u}">${n}</a>`;
+const V={
+home:()=>'<div class="hero"><h2>উদ্বোধনী ক্লাস</h2><p>০৪ জানুয়ারি ২০২৭, রাত ৭:৩০ (বাংলাদেশ সময়)<br>পরিচালনায়: MD HARUNUR RASHID</p><div class="cd" id="cd"></div><a class="btn" target="_blank" rel="noopener" href="'+CLASS_LINK+'">ক্লাসে যোগ দিন</a></div><h2>জরুরি খবর ও ইভেন্ট</h2>'+feed(),
+news:()=>'<h2>মার্কেট খবর</h2><div class="wa">'+[['all','সব'],['forex','Forex'],['crypto','Crypto'],['stock','Stock'],['binary','Binary']].map(c=>`<button data-cat="${c[0]}" class="${c[0]==cat?'on':''}">${c[1]}</button>`).join('')+'</div><div id="nw"></div>',
+flow:()=>'<h2>স্টক ম্যাপ</h2><p><small>বক্সের আকার কোম্পানির মার্কেট ক্যাপ, রং দামের পরিবর্তন। এটি Money Flow নয়।</small></p><div id="tv" class="tv"></div>',
+risk:()=>'<h2>রিস্ক হিসাব</h2><div class="box"><input id="bal" type="number" placeholder="অ্যাকাউন্ট ব্যালান্স ($)"><input id="pc" type="number" placeholder="ঝুঁকি (%)"><input id="sl" type="number" placeholder="প্রতি ইউনিটে স্টপ লস ($)"><button id="calc">হিসাব করুন</button><p id="res"></p><small>ট্রেডিংয়ে লোকসানের ঝুঁকি আছে।</small></div>',
+markets:()=>'<h2>লাইভ মার্কেট</h2><div id="tv" class="tv"></div>',
+calendar:()=>'<h2>Economic Calendar</h2><div id="tv" class="tv"></div>',
+ideas:()=>'<h2>টপ স্টোরি</h2><div id="tv" class="tv"></div>',
+login:()=>!db?'<div class="box">লগইন চালু হবে Cloudflare-এ সাইট তোলার পর।</div>':user?`<div class="box">লগইন করা আছে: ${esc(user.name)}<br><button id="out2">লগআউট</button></div>`:'<div class="box"><input id="un" placeholder="নাম (নতুন অ্যাকাউন্টের জন্য)"><input id="em" type="email" placeholder="ইমেইল"><input id="pw" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)"><input id="code" type="password" placeholder="মেন্টর কোড (নতুন অ্যাকাউন্টের জন্য)"><button id="in2">লগইন</button><button id="up">নতুন অ্যাকাউন্ট</button><p id="er"></p></div>',
+post:()=>`<div class="box"><a class="btn" href="#home">ফিরে যান</a><h2>পোস্ট তৈরি করুন</h2><input id="nm" placeholder="আপনার নাম" value="${esc(get('me')[0]||'')}"><textarea id="tx" rows="6" placeholder="আপনার মনে কী আছে?"></textarea><p>ট্যাগ বাছাই করুন</p>${chips(picked,'pick')}<label>ছবি যোগ করুন<input id="ph" type="file" accept="image/*"></label>${img?`<img class="pi" src="${img}" alt="বাছাই করা ছবি">`:''}<button id="pub">পোস্ট করুন</button><p id="er"></p></div>`,
+chat:()=>{const G=groups();return '<div class="box"><input id="gn" placeholder="নতুন গ্রুপের নাম"><button id="mk">গ্রুপ তৈরি করুন</button></div>'+'<div class="wa">'+G.map((n,i)=>`<button data-g="${i}" class="${i==g?'on':''}">${esc(n)}</button>`).join('')+`</div><div class="bar">${esc(G[g])}</div><div class="msgs">`+(get(gk()).map(x=>`<div class="b">${esc(x.t)}<small>${x.d} ✓</small></div>`).join('')||'<small>প্রথম পোস্টটি লিখুন।</small>')+'</div><div class="send"><input id="in" placeholder="মেসেজ বা পোস্ট লিখুন"><button id="snd">পাঠান</button></div>'},
+voice:()=>call(0),video:()=>call(1),
+msg:()=>'<div class="box"><button id="r">রেকর্ড শুরু করুন</button><div id="out"></div><small id="st">রেকর্ড করে ডাউনলোড করুন, তারপর গ্রুপে পাঠান।</small></div>',
+notes:()=>form('notes','নোট লিখুন','নোট সেভ করুন')+list('notes','কোনো নোট নেই।'),
+connect:()=>'<div class="box">'+link('WhatsApp','https://wa.me/8801713989078')+link('Facebook','https://www.facebook.com/')+link('Telegram','https://t.me/+fNQ1AbPVZt4yMzQ1')+link('Discord','https://discord.gg/Kn2et4vk')+'</div><div class="box">মূল ওয়েবসাইট<br>'+link('ওয়েবসাইট খুলুন','https://6aef213512cb5.site123.me')+'</div>',
+};
+function draw(){const k=V[location.hash.slice(1)]?location.hash.slice(1):'home';$('#m').innerHTML=V[k]();if(W[k])W[k]();const x=$('.msgs');if(x)x.scrollTop=x.scrollHeight}
+function go(){clearTimeout(t);if(rec&&rec.state=='recording')rec.stop();const k=V[location.hash.slice(1)]?location.hash.slice(1):'home';
+$('#nav').innerHTML=Object.entries(P).map(([i,n])=>`<a href="#${i}" ${i==k?'aria-current="page"':''}>${n}</a>`).join('');
+document.body.style.setProperty('--a',C[k]);$('#m').innerHTML='<div class="sk"></div>'.repeat(3);t=setTimeout(draw,500)}
+onhashchange=go;go();
+$('#m').onchange=e=>{if(e.target.id!='ph'||!e.target.files[0])return;const im=new Image(),u=URL.createObjectURL(e.target.files[0]);im.onload=()=>{const r=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.7);URL.revokeObjectURL(u);const n=$('#nm').value,v=$('#tx').value;draw();$('#nm').value=n;$('#tx').value=v};im.src=u};$('#m').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='in'&&$('#snd'))$('#snd').click()};
+$('#m').onclick=async e=>{const b=e.target;
+if(b.dataset.f){filter=b.dataset.f;draw()}
+if(b.dataset.pick){const x=b.dataset.pick;picked=picked.includes(x)?picked.filter(y=>y!=x):[...picked,x];b.classList.toggle('on')}
+if(b.id=='pub'){const n=$('#nm').value.trim(),v=$('#tx').value.trim();if(!n||!v&&!img){$('#er').textContent='নাম এবং লেখা বা ছবি দিন।';return}
+const post={n,t:v,g:picked,img,d:new Date().toLocaleString('bn-BD')};
+if(db?await send('post',post):save([post,...get('news')])){set('me',[n]);img='';picked=['All'];filter='All';location.hash='home'}else $('#er').textContent='জায়গা নেই বা স্টোরেজ বন্ধ। ছবি ছাড়া চেষ্টা করুন।'}
+if(b.dataset.like){const a=get('news'),x=a[b.dataset.like];if(db)send('like',{id:x.id});else{x.l=!x.l;save(a);draw()}}
+if(b.dataset.cmt){const i=b.dataset.cmt,v=$('#c'+i).value.trim();if(v){const a=get('news'),m=(get('me')[0]||user?.name||'অতিথি')+': '+v;if(db){$('#c'+i).value='';send('comment',{id:a[i].id,text:v})}else{(a[i].c=a[i].c||[]).push(m);save(a);draw()}}else $('#c'+i).focus()}
+if(b.dataset.share){try{await navigator.clipboard.writeText(get('news')[b.dataset.share].t);b.textContent='কপি হয়েছে'}catch(x){b.textContent='কপি হয়নি'}}
+if(b.dataset.cat){cat=b.dataset.cat;draw()}
+if(b.id=='calc'){const n=+$('#bal').value,q=+$('#pc').value,l=+$('#sl').value;$('#res').textContent=n>0&&q>0&&l>0?`ঝুঁকির টাকা: $${(n*q/100).toFixed(2)}, পজিশন সাইজ: ${(n*q/100/l).toFixed(4)} ইউনিট`:'তিনটি ঘরে সঠিক সংখ্যা দিন।'}
+if(b.dataset.g){g=+b.dataset.g;draw()}
+if(b.id=='snd'){const v=$('#in').value.trim();if(v){const m={t:v,d:new Date().toLocaleString('bn-BD')};if(db){$('#in').value='';send('msg',{room:gk(),t:v})}else{set(gk(),[...get(gk()),m]);draw()}}}
+if(b.id=='mk'){const v=$('#gn').value.trim();if(v){if(db)send('group',{name:v});else{const G=[...groups(),v];set('groups',G);g=G.length-1;draw()}}}
+if(b.dataset.add){const v=$('#in').value.trim();if(v){const k=b.dataset.add,n={t:v,d:new Date().toLocaleString('bn-BD')};set(k,k=='news'?[n,...get(k)]:[...get(k),n]);add=false;draw()}}
+if(b.id=='in2'||b.id=='up'){const r=await call2(b.id=='up'?'signup':'login',{name:$('#un').value,email:$('#em').value,pw:$('#pw').value,code:$('#code').value});
+if(!r){$('#er').textContent='হয়নি। ইমেইল, পাসওয়ার্ড ও মেন্টর কোড যাচাই করুন।';return}token=r.token;user=r.user;set('auth',[r]);set('me',[user.name]);await load();location.hash='home';return}
+if(b.id=='out2')logout();
+if(db&&b.dataset.del&&b.dataset.del.startsWith('news:')){send('del',{id:get('news')[b.dataset.del.split(':')[1]].id});return}
+if(b.dataset.del){const[k,i]=b.dataset.del.split(':'),a=get(k);a.splice(i,1);set(k,a);draw()}
+if(b.id=='r'){if(rec&&rec.state=='recording'){rec.stop();b.textContent='রেকর্ড শুরু করুন';return}
+try{const s=await navigator.mediaDevices.getUserMedia({audio:true}),c=[];rec=new MediaRecorder(s);rec.ondataavailable=x=>c.push(x.data);
+rec.onstop=()=>{s.getTracks().forEach(x=>x.stop());const u=URL.createObjectURL(new Blob(c,{type:rec.mimeType})),o=$('#out');if(o)o.innerHTML=`<audio controls src="${u}"></audio><a class="btn" download="voice-message" href="${u}">ডাউনলোড</a>`};
+rec.start();b.textContent='রেকর্ড বন্ধ করুন'}catch(x){$('#st').textContent='মাইক চালু করা যায়নি। ফাইলটি ব্রাউজারে সরাসরি খুলে মাইকের অনুমতি দিন।'}}};
+
+function alertBox(m){const d=document.createElement('div');d.className='box';d.textContent=m;$('#m').prepend(d)}
+async function call2(path,body){try{const r=await fetch('/api/'+path,{method:body?'POST':'GET',headers:{'content-type':'application/json',authorization:'Bearer '+token},body:body&&JSON.stringify(body)});if(r.status==401&&token)logout();return r.ok?await r.json():null}catch(e){return null}}
+function logout(){token='';user=null;cache={};set('auth',[]);draw()}
+async function load(){if(!token)return;const d=await call2('data');if(!d)return;const c={news:d.news.map(x=>({...x,d:new Date(x.ts).toLocaleString('bn-BD')})),groups:['সব মেন্টর',...d.groups]};d.messages.forEach(m=>(c[m.room]=c[m.room]||[]).push({t:m.txt,d:new Date(m.ts).toLocaleString('bn-BD')}));const changed=JSON.stringify(c)!=JSON.stringify(cache);cache=c;if(changed)redraw()}
+async function send(path,o){if(!user){location.hash='login';return false}if(!await call2(path,o)){alertBox('অনুমতি নেই বা সংযোগ সমস্যা।');return false}await load();return true}
+function redraw(){if(!['','#home','#chat','#login'].includes(location.hash))return;const v=[...document.querySelectorAll('#m input,#m textarea')].filter(x=>x.type!='file').map(x=>[x.id,x.value]);draw();v.forEach(([i,t])=>{const e=i&&document.getElementById(i);if(e)e.value=t})}
+(async()=>{if(!location.protocol.startsWith('http'))return;try{const r=await fetch('/api/ping');if(!(await r.json()).ok)return}catch(e){return}
+db=true;const a=get('auth')[0];if(a){token=a.token;user=a.user}await load();draw();setInterval(()=>{if(!document.hidden)load()},10000)})();
+</script></body></html>
